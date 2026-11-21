@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   pkgs,
   lib,
   hostname ? "",
@@ -292,9 +291,14 @@
       ];
     };
   };
-  xdg.configFile."hypr" = {
-    source = config.lib.file.mkOutOfStoreSymlink "${inputs.self}/home/hyprland/hyprland";
-    force = true;
-    recursive = true;
-};
+  # Link individual files so existing directories and generated configs coexist.
+  xdg.configFile = lib.listToAttrs (map (file:
+    let
+      name = lib.removePrefix "${toString ./hyprland}/" (toString file);
+    in
+    lib.nameValuePair "hypr/${name}" {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Documents/dotfiles/home/hyprland/hyprland/${name}";
+      force = true;
+    }
+  ) (lib.filesystem.listFilesRecursive ./hyprland));
 }
