@@ -29,6 +29,7 @@
         ms-azuretools.vscode-docker
         ms-vscode.makefile-tools
         sumneko.lua
+        google.google-antigravity
       ];
       userSettings = {
         "github.copilot.nextEditSuggestions.enabled" = true;
