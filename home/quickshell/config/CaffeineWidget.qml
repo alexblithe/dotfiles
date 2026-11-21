@@ -38,48 +38,5 @@ Rectangle {
         cursorShape: Qt.PointingHandCursor
         hoverEnabled: true
         onClicked: Caffeine.toggle()
-        onContainsMouseChanged: {
-            if (containsMouse) {
-                tooltipTimer.restart();
-            } else {
-                tooltipTimer.stop();
-                root.showTooltip = false;
-            }
-        }
-    }
-
-    LazyLoader {
-        active: root.showTooltip
-
-        PopupWindow {
-            visible: root.showTooltip
-            anchor.item: root
-            anchor.rect: Qt.rect(0, 0, root.width, root.height)
-            anchor.edges: Edges.Bottom
-            anchor.gravity: Edges.Bottom
-
-            color: "transparent"
-            implicitWidth: tooltipBg.implicitWidth
-            implicitHeight: tooltipBg.implicitHeight + 4
-
-            Rectangle {
-                id: tooltipBg
-                anchors.bottom: parent.bottom
-                color: Theme.bg1
-                border.color: Theme.bg3
-                border.width: 1
-                radius: 6
-                implicitWidth: tooltipText.implicitWidth + 16
-                implicitHeight: tooltipText.implicitHeight + 10
-
-                Text {
-                    id: tooltipText
-                    anchors.centerIn: parent
-                    text: Caffeine.active ? "Caffeine on" : "Caffeine off"
-                    color: Theme.fg
-                    font.pixelSize: 12
-                }
-            }
-        }
     }
 }
