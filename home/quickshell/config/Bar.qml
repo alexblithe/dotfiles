@@ -28,6 +28,9 @@ Scope {
             AudioWidget {
             
             }
+            CaffeineWidget {
+                
+            }
             BatteryWidget {
                 
             }
