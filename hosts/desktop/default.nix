@@ -61,9 +61,6 @@
     # Modesetting is required
     modesetting.enable = true;
 
-    # Preserve GPU memory across suspend and resume.
-    powerManagement.enable = true;
-
     # Use the proprietary NVIDIA drivers
     open = false;
 

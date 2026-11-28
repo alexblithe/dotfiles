@@ -199,6 +199,10 @@
     #     "$mod, V, exec, cliphist list | rofi -dmenu | cliphist decode | wl-copy"
     #   ];
     # };
+    settings = {
+      "exec-once" = "systemctl --user start hypridle.service";
+      "exec-shutdown" = "systemctl --user stop hypridle.service";
+    };
   };
 
   programs.hyprlock = {
@@ -291,6 +295,9 @@
       ];
     };
   };
+
+  # Start hypridle from the Hyprland session, not every graphical session.
+  systemd.user.services.hypridle.Install.WantedBy = lib.mkForce [ ];
   # Link individual files so existing directories and generated configs coexist.
   xdg.configFile = lib.listToAttrs (map (file:
     let
