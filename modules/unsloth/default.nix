@@ -1,11 +1,12 @@
-{ lib, appimageTools, fetchurl }:
+{ lib, appimageTools, fetchurl,
+  ... }:
 let
-  version = "v0.1.913-beta";
+  version = "v0.1.932-beta";
   pname = "unsloth-desktop";
 
   src = fetchurl {
     url = "https://github.com/unslothai/unsloth/releases/download/${version}/Unsloth-Desktop-Linux.AppImage";
-    hash = "sha256:94be4a21a10ef80a7dc2fcfb569a0a13cee1f453d08cc5912e7b4abd0ae5ec6e";
+    hash = "sha256:bd281724c8d5bb751baa572d48e9a0a00c5a312dbb1e85401d9aa9fda7a7a8eb";
   };
 
   appimageContents = appimageTools.extract { inherit pname version src; };

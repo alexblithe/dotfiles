@@ -14,7 +14,7 @@
     ../../modules/steam
     ../../modules/rustdesk
     ../../modules/moonlight
-    ../../modules/k3s-client
+    # ../../modules/k3s-client
     ../../modules/xbox-controller
   ];
 
@@ -34,6 +34,9 @@
       "iommu=pt"
       "amdgpu.gttsize=126976"
       "ttm.pages_limit=32505856"
+      "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
+      "nvidia.NVreg_TemporaryFilePath=/var/tmp"
+
   ];
 
   # Set CPU governor to performance
@@ -73,9 +76,10 @@
 
     # Power limit for RTX 3090 (default 350W, set to 250W)
     powerLimit = {
-      enable = true;
+      enable = false;
       watts = 250;
     };
+    powerManagement.enable = true;
   };
 
   # CUDA + ROCm support
@@ -83,12 +87,14 @@
     cudaPackages.cudatoolkit
     cudaPackages.cudnn
     nvidia-container-toolkit
-    rocmPackages.rocm-smi
-    rocmPackages.clr
-    rustdesk-flutter
-    llama-cpp-full
+    # rocmPackages.rocm-smi
+    # rocmPackages.clr
+    # rustdesk-flutter
+    # llama-cpp-full
     handbrake
     libdvdcss
+    unsloth-desktop
+    # (pkgs.callPackage ../../modules/unsloth { })
   ];
 
   # Allow Open WebUI (port 3000) on Tailscale only
@@ -97,7 +103,7 @@
   services.openssh.enable = true;
 
   services.ai-llama-server = {
-   enable = true;
+   enable = false;
    package = pkgs.llama-cpp-full;
    host = "0.0.0.0";
    modelPresetFile = ../../modules/ai/model-files/desktop.ini;
