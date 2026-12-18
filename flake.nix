@@ -226,10 +226,11 @@
               nixpkgs-fmt
               statix
               deadnix
-              bubblewrap
               kdePackages.qtdeclarative
+            ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+              bubblewrap
             ];
-            shellHook= ''
+            shellHook = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
               # Help qmlls find Qt and Quickshell QML type declarations
               export QMLLS_BUILD_DIRS=${pkgs.kdePackages.qtdeclarative}/lib/qt-6/qml/:${pkgs.quickshell}/lib/qt-6/qml/
               export QML_IMPORT_PATH=QML_IMPORT_PATH=${pkgs.kdePackages.qtdeclarative}/lib/qt-6/qml:${pkgs.quickshell}/lib/qt-6/qml:$PWD/src
