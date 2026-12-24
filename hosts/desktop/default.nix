@@ -90,7 +90,7 @@
     # rocmPackages.rocm-smi
     # rocmPackages.clr
     # rustdesk-flutter
-    # llama-cpp-full
+    llama-cpp-full
     handbrake
     libdvdcss
     unsloth-desktop
@@ -103,7 +103,7 @@
   services.openssh.enable = true;
 
   services.ai-llama-server = {
-   enable = false;
+   enable = true;
    package = pkgs.llama-cpp-full;
    host = "0.0.0.0";
    modelPresetFile = ../../modules/ai/model-files/desktop.ini;

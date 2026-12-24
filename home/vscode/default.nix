@@ -28,7 +28,7 @@
         editorconfig.editorconfig
         ms-azuretools.vscode-docker
         ms-vscode.makefile-tools
-        sumneko.lua
+        #sumneko.lua
         google.google-antigravity
       ];
       userSettings = {
