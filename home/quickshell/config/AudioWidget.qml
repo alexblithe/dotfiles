@@ -1,5 +1,6 @@
+pragma ComponentBehavior: Bound
+
 import Quickshell
-import Quickshell.Io
 import QtQuick
 
 import Quickshell.Services.Pipewire
@@ -8,11 +9,14 @@ import Quickshell.Widgets
 Rectangle {
     id: root
 
+    readonly property PwNode sink: Pipewire.defaultAudioSink
+    readonly property PwNodeAudio audio: sink?.audio ?? null
+
     PwObjectTracker {
-        objects: [Pipewire.defaultAudioSink]
+        objects: root.sink ? [root.sink] : []
     }
 
-    color: Theme.bg1
+    color: mouseArea.containsMouse || popupLoader.active ? Theme.bg2 : Theme.bg1
     radius: 8
     implicitWidth: content.implicitWidth + 16
     implicitHeight: content.implicitHeight + 8
@@ -23,16 +27,16 @@ Rectangle {
 
         IconImage {
             source: {
-                if(!Pipewire.defaultAudioSink) {
+                if (!root.audio) {
                     return Quickshell.iconPath("audio-volume-off")
                 }
-                if(Pipewire.defaultAudioSink?.audio.muted) {
+                if (root.audio.muted) {
                     return Quickshell.iconPath("audio-volume-muted")
                 }
-                if(Pipewire.defaultAudioSink?.audio.volume <= 0.33) {
+                if (root.audio.volume <= 0.33) {
                     return Quickshell.iconPath("audio-volume-low")
                 }
-                if(Pipewire.defaultAudioSink?.audio.volume <= 0.66) {
+                if (root.audio.volume <= 0.66) {
                     return Quickshell.iconPath("audio-volume-medium")
                 }
                 return Quickshell.iconPath("audio-volume-high")
@@ -45,26 +49,45 @@ Rectangle {
             font.bold: true
             anchors.verticalCenter: parent.verticalCenter
             text: {
-                if(!Pipewire.defaultAudioSink) {
-                    return "Loading..."
+                if (!root.audio) {
+                    return "No output"
                 }
-                if(Pipewire.defaultAudioSink?.audio.muted) {
+                if (root.audio.muted) {
                     return "Muted"
                 }
-                return Math.round(Pipewire.defaultAudioSink?.audio.volume * 100) + "%"
+                return Math.round(root.audio.volume * 100) + "%"
             }
         }
-
     }
-      MouseArea {
-                id: mouseArea
-                cursorShape: Qt.PointingHandCursor
-                anchors.fill: parent
-                hoverEnabled: true
-                onClicked: {
-                    if(Pipewire.defaultAudioSink) {
-                        Pipewire.defaultAudioSink.audio.muted = !Pipewire.defaultAudioSink.audio.muted
-                    }
+
+    MouseArea {
+        id: mouseArea
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        cursorShape: Qt.PointingHandCursor
+        hoverEnabled: true
+        onClicked: mouse => {
+            if (mouse.button === Qt.LeftButton) {
+                popupLoader.active = !popupLoader.active
+            } else if (root.audio) {
+                root.audio.muted = !root.audio.muted
+            }
+        }
+    }
+
+    LazyLoader {
+        id: popupLoader
+
+        AudioPopover {
+            id: popup
+            anchor.item: root
+            sink: root.sink
+            visible: true
+            onVisibleChanged: {
+                if (!popup.visible) {
+                    popupLoader.active = false
                 }
             }
+        }
+    }
 }
