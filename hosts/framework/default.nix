@@ -40,10 +40,10 @@
     wifi.scanRandMacAddress = true;
   };
 
-  # Bluetooth with power saving
+  # Bluetooth
   hardware.bluetooth = {
     enable = true;
-    powerOnBoot = false;
+    powerOnBoot = true;
     settings.General.Experimental = true;
   };
 

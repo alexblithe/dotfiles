@@ -12,9 +12,13 @@ PopupWindow {
 
     required property PwNode sink
     readonly property PwNodeAudio audio: sink?.audio ?? null
-    readonly property list<PwNode> otherOutputs: Pipewire.nodes.values.filter(node =>
-        node && node !== root.sink && node.isSink && !node.isStream
-        && (node.type & PwNodeType.Audio) !== 0)
+    readonly property var otherOutputs: BluetoothOutput.sinks
+        .filter(node => node !== root.sink)
+        .map(node => ({ node, label: root.deviceName(node) }))
+        .concat(BluetoothOutput.candidates.map(device => ({
+            device,
+            label: device.name || device.address,
+        })))
 
     function deviceName(node: PwNode): string {
         return node.description || node.nickname || node.name || "Audio output"
@@ -131,6 +135,15 @@ PopupWindow {
                 color: Theme.bg3
             }
 
+            Text {
+                Layout.fillWidth: true
+                visible: BluetoothOutput.error !== ""
+                text: BluetoothOutput.error
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                color: Theme.red
+            }
+
             ListView {
                 id: outputs
                 Layout.fillWidth: true
@@ -143,22 +156,45 @@ PopupWindow {
 
                 delegate: ItemDelegate {
                     id: outputRow
-                    required property PwNode modelData
+                    required property var modelData
+                    readonly property bool connecting: !!modelData.device
+                        && modelData.device === BluetoothOutput.pendingDevice
                     width: outputs.width - (outputs.count > 5 ? 10 : 0)
                     height: 32
-                    text: root.deviceName(modelData)
+                    text: modelData.label
+                    enabled: !connecting
                     onClicked: {
-                        if (modelData && root.otherOutputs.includes(modelData)) {
-                            Pipewire.preferredDefaultAudioSink = modelData
+                        if (modelData.device) {
+                            BluetoothOutput.connectDevice(modelData.device)
+                        } else if (modelData.node) {
+                            BluetoothOutput.selectSink(modelData.node)
                         }
                     }
 
-                    contentItem: Text {
-                        text: outputRow.text
-                        color: Theme.fg
-                        verticalAlignment: Text.AlignVCenter
-                        elide: Text.ElideRight
-                        textFormat: Text.PlainText
+                    contentItem: RowLayout {
+                        spacing: 8
+
+                        Text {
+                            Layout.fillWidth: true
+                            text: outputRow.text
+                            color: Theme.fg
+                            elide: Text.ElideRight
+                            textFormat: Text.PlainText
+                        }
+
+                        Text {
+                            visible: !!outputRow.modelData.device
+                            text: {
+                                const device = outputRow.modelData.device
+                                if (!device) return ""
+                                if (outputRow.connecting) {
+                                    return device.connected ? "Waiting for audio…" : "Connecting…"
+                                }
+                                if (device.connected) return "Select"
+                                return device.adapter?.enabled ? "Connect" : "Turn on & connect"
+                            }
+                            color: Theme.grey2
+                        }
                     }
 
                     background: Rectangle {
