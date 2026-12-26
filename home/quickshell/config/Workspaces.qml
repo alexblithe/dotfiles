@@ -8,36 +8,42 @@ Row {
 
     spacing: 4
 
+    // The first rule that matches all of its patterns wins.
+    readonly property var iconRules: [
+        { app: /(^|[.-])(code|vscode)([.-]|$)/i, icon: "󰨞" },
+        { title: /youtube/i, icon: "" },
+        { app: /^firefox$/i, title: /github/i, icon: "" },
+        { app: /^firefox$/i, icon: "" },
+        { app: /foot|kitty/i, icon: "" },
+        { app: /discord/i, icon: "" },
+        { app: /zathura/i, icon: "󰌱" },
+        { app: /calibri/i, icon: "" },
+        { app: /spotify/i, icon: "" },
+        { title: /\b(visual studio code|vs ?code|code)\s*$/i, icon: "󰨞" },
+        { title: /.* - (.*) - VSCodium/, format: match => "codium " + match[1] },
+        { title: /foot|kitty/i, icon: "" },
+        { title: /discord/i, icon: "" },
+        { title: /zathura/i, icon: "󰌱" },
+        { title: /calibri/i, icon: "" },
+        { title: /spotify/i, icon: "" },
+        { icon: "" }
+    ]
+
     function windowIcon(toplevel) {
         const title = toplevel.title || ""
-        const clientClass = toplevel.lastIpcObject?.class || ""
+        const ipc = toplevel.lastIpcObject
+        const app = ipc?.class || toplevel.wayland?.appId || ipc?.initialClass || ""
 
-        if (/youtube/.test(title))
-            return ""
-        if (clientClass === "firefox" && /github/.test(title))
-            return ""
-        if (clientClass === "firefox")
-            return ""
-        if (clientClass.includes("foot") || title.includes("foot"))
-            return ""
-        if (clientClass.includes("code") || title.includes("code"))
-            return "󰨞"
-        if (clientClass.includes("discord") || title.includes("discord"))
-            return ""
-        if (clientClass.includes("kitty") || title.includes("kitty"))
-            return ""
-        if (clientClass.includes("zathura") || title.includes("zathura"))
-            return "󰌱"
-        if (clientClass.includes("calibri") || title.includes("calibri"))
-            return ""
-        if (clientClass.includes("spotify") || title.includes("spotify"))
-            return ""
+        for (const rule of iconRules) {
+            if (rule.app && !rule.app.test(app))
+                continue
 
-        const vscodiumTitle = title.match(/.* - (.*) - VSCodium/)
-        if (vscodiumTitle)
-            return `codium ${vscodiumTitle[1]}`
+            const titleMatch = rule.title?.exec(title)
+            if (rule.title && !titleMatch)
+                continue
 
-        return ""
+            return rule.format ? rule.format(titleMatch) : rule.icon
+        }
     }
 
     Repeater {
