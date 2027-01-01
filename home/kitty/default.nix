@@ -1,11 +1,7 @@
-{ config, pkgs, ... }:
+{ ... }:
 
 {
-
-  catppuccin.kitty = {
-    enable = true;
-    flavor = "mocha";
-  };
+  catppuccin.kitty.enable = false;
 
   programs.kitty = {
     enable = true;
@@ -17,37 +13,41 @@
       # italic_font = "auto";
       # bold_italic_font = "auto";
       # font_size = "12.0";
-      # # --- Plant Pixel (dark pastel greens) ---
-      # foreground = "#dfeee5";
-      # background = "#0f1210";
-      # selection_foreground = "#0f1210";
-      # selection_background = "#bfe8cf";
-      # cursor = "#d6f5e1";
-      # cursor_text_color = "#0f1210";
-      # # black / bright black
-      # color0 = "#141815";
-      # color8 = "#2a332e";
-      # # red (bud/petal accent)
-      # color1 = "#cd7a8b";
-      # color9 = "#f19dac";
-      # # green (leaves)
-      # color2 = "#77d19a";
-      # color10 = "#a6e3a1";
-      # # yellow (sunlight)
-      # color3 = "#c9e39c";
-      # color11 = "#e8f3b0";
-      # # blue (sky-tinted UI)
-      # color4 = "#7fb7d8";
-      # color12 = "#9dd2ee";
-      # # magenta (flower accent)
-      # color5 = "#bba7e8";
-      # color13 = "#d1baf7";
-      # # cyan (succulent/mint)
-      # color6 = "#6ad3b1";
-      # color14 = "#8fe5cd";
-      # # white
-      # color7 = "#dfeee5";
-      # color15 = "#f2fbf6";
+
+      # Evergreen palette from home/quickshell/config/Theme.qml.
+      foreground = "#D3C6AA";
+      background = "#2D353B";
+      selection_foreground = "#D3C6AA";
+      selection_background = "#543A48";
+      cursor = "#D3C6AA";
+      cursor_text_color = "#2D353B";
+      url_color = "#7FBBB3";
+
+      active_border_color = "#A7C080";
+      inactive_border_color = "#4F585E";
+      bell_border_color = "#E67E80";
+      active_tab_foreground = "#2D353B";
+      active_tab_background = "#A7C080";
+      inactive_tab_foreground = "#D3C6AA";
+      inactive_tab_background = "#343F44";
+      tab_bar_background = "#232A2E";
+
+      color0 = "#232A2E";
+      color1 = "#E67E80";
+      color2 = "#A7C080";
+      color3 = "#DBBC7F";
+      color4 = "#7FBBB3";
+      color5 = "#D699B6";
+      color6 = "#83C092";
+      color7 = "#D3C6AA";
+      color8 = "#7A8478";
+      color9 = "#E67E80";
+      color10 = "#A7C080";
+      color11 = "#DBBC7F";
+      color12 = "#7FBBB3";
+      color13 = "#D699B6";
+      color14 = "#83C092";
+      color15 = "#D3C6AA";
     };
   };
 }
