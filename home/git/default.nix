@@ -5,7 +5,7 @@
     enable = true;
     settings = {
       user = {
-        email = "michaelrblithe@gmail.com";
+        email = "alexrblithe@gmail.com";
         name = "Alex Blithe";
       };
       pull.rebase = false;
