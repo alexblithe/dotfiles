@@ -8,6 +8,12 @@ This repo is my personal dotfiles, it uses nixos and works with multiple machine
 - luna - a framework mainboard in a desktop container used as a home server for k3s i5 13th gen
 - Framework - a framework mainboard in a framework 13 i5 13th gen
 
+## Remote access
+
+Do not use SSH, probe connectivity, or connect directly to a remote machine unless I explicitly ask you to connect to that specific machine for the current task. This applies to read-only checks, builds, and deployments.
+
+When I ask for a change across multiple machines, make and verify the changes locally. Get explicit permission before checking or applying anything on a remote machine.
+
 ## Layout
 - The layout of the repo is as follows:
   - `home` - contains the home-manager configuration for apps and machines

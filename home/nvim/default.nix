@@ -1,5 +1,8 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
+let
+  nvimConfigDir = "${config.home.homeDirectory}/Documents/dotfiles/nvim";
+in
 {
   programs.neovim = {
     enable = true;
@@ -8,8 +11,7 @@
     vimAlias = true;
     vimdiffAlias = true;
 
-    # LazyVim and plugins will be managed by lazy.nvim at runtime
-    # We just need to provide neovim and basic dependencies
+    # vim.pack manages plugins at runtime. Nix provides their command-line tools.
     extraPackages = with pkgs; [
       # LSP servers
       lua-language-server
@@ -45,14 +47,13 @@
     ];
   };
 
-  # Copy nvim configuration files to ~/.config/nvim
-  # vim.pack manages plugins at runtime under ~/.local/share/nvim/site/pack
+  # Read Lua from the checkout and keep the config directory writable for the plugin lockfile.
   xdg.configFile = {
-    "nvim/init.lua".source = ../../nvim/init.lua;
-    "nvim/lua".source = ../../nvim/lua;
+    "nvim/init.lua".source = config.lib.file.mkOutOfStoreSymlink "${nvimConfigDir}/init.lua";
+    "nvim/lua".source = config.lib.file.mkOutOfStoreSymlink "${nvimConfigDir}/lua";
   };
 
-  # Ensure the nvim data directory exists for lazy.nvim
+  # Ensure the nvim config and data directories exist.
   home.activation.createNvimDirs = ''
     mkdir -p ${config.home.homeDirectory}/.local/share/nvim
     mkdir -p ${config.home.homeDirectory}/.config/nvim
