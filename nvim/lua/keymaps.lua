@@ -1,4 +1,5 @@
 vim.keymap.set('n', "<leader>ff", ":Pick files <CR>", { silent = true, desc = 'Open file picker' })
+vim.keymap.set('n', "<leader>fm", function() MiniFiles.open() end, {silent = true, desc = "Open file manager" })
 vim.keymap.set('n', '<leader>fg', ':Pick grep_live <CR>', { silent = true, desc = "Perform live grep" })
 --- Format
 vim.keymap.set('n', '<leader>lf', ':lua vim.lsp.buf.format() <CR>', { silent = true, desc = 'Format buffer' })
